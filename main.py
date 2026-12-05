@@ -14,6 +14,25 @@ window.setup(4 * size, 4 * size)
 raf = Turtle()
 raf.speed(0)
 
+
+def cross(koord):
+    raf.up()
+    raf.goto(koord[0] - 0.4 * size,koord[1] + 0.4 * size)
+    raf.down()
+    raf.goto(koord[0] + 0.4 * size,koord[1] - 0.4 * size)
+    raf.up()
+    raf.goto(koord[0] - 0.4 * size,koord[1] - 0.4 * size)
+    raf.down()
+    raf.goto(koord[0] + 0.4 * size,koord[1] + 0.4 * size)
+
+
+def null(koord):
+    raf.up()
+    raf.goto(koord[0], koord[1] - 0.4 * size)
+    raf.down()
+    raf.circle(0.4 * size)
+    
+
 def square(koord):
     raf.up()
     raf.goto(koord[0],koord[1])
@@ -26,11 +45,17 @@ def square(koord):
         raf.fd(size)
         raf.lt(90)
     raf.up()
+    
+    
 def draw_deck():
     for line in centers:
         for cnt in line:
             square(cnt)
 
-draw_deck()
-raf.home()
+
+# -----------------------START----------------
+# draw_deck()
+
+
+
 done()
