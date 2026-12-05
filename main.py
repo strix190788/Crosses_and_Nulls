@@ -2,6 +2,10 @@ from time import sleep
 from turtle import Turtle, done, Screen
 
 size = 150
+u_line = ([-size, size], [0, size], [size, size])
+c_line = ([-size, 0], [0, 0], [size, 0])
+d_line = ([-size, -size], [0, -size], [size, -size])
+centers = (u_line, c_line, d_line)
 
 window = Screen()
 window.title("Крестики - нолики")
@@ -10,8 +14,9 @@ window.setup(4 * size, 4 * size)
 raf = Turtle()
 raf.speed(0)
 
-def square():
+def square(koord):
     raf.up()
+    raf.goto(koord[0],koord[1])
     raf.bk(0.5 * size)
     raf.rt(90)
     raf.fd(0.5 * size)
@@ -21,7 +26,11 @@ def square():
         raf.fd(size)
         raf.lt(90)
     raf.up()
+def draw_deck():
+    for line in centers:
+        for cnt in line:
+            square(cnt)
 
-square()
+draw_deck()
 raf.home()
 done()
