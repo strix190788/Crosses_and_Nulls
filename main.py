@@ -1,5 +1,5 @@
 from time import sleep
-from turtle import Turtle, done, Screen
+from turtle import Turtle, done, Screen, listen, onscreenclick
 
 size = 150
 u_line = ([-size, size], [0, size], [size, size])
@@ -53,9 +53,13 @@ def draw_deck():
             square(cnt)
 
 
+def left_click(x, y):
+    null([x,y])
 # -----------------------START----------------
 # draw_deck()
 
 
-
+window.update()
+listen()
+onscreenclick(left_click, 1)
 done()
