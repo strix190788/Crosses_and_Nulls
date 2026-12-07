@@ -1,6 +1,8 @@
 from time import sleep
 from turtle import Turtle, done, Screen, listen, onscreenclick
 
+cross_turn = True
+
 size = 150
 u_line = ([-size, size], [0, size], [size, size])
 c_line = ([-size, 0], [0, 0], [size, 0])
@@ -52,11 +54,37 @@ def draw_deck():
         for cnt in line:
             square(cnt)
 
+def what_square(x,y):
+    if abs(y) > 1.5 * size or abs(x) > 1.5 * size:
+        pass
+    else:
+        if y > 0.5 * size:
+            stroka = 0
+        elif y < -0.5 * size:
+            stroka = 2
+        else:
+            stroka = 1
+            
+        if x > 0.5 * size:
+            stolbec = 2
+        elif x < -0.5 * size:
+            stolbec = 0
+        else:
+            stolbec = 1
+            
+        return centers[stroka][stolbec]
 
 def left_click(x, y):
-    null([x,y])
+    global cross_turn
+    
+    coords = what_square(x, y)     
+    if cross_turn:
+        cross(coords)
+    else:
+        null(coords)
+    cross_turn = not cross_turn
 # -----------------------START----------------
-# draw_deck()
+draw_deck()
 
 
 window.update()
