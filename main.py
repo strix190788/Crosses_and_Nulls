@@ -9,6 +9,8 @@ c_line = ([-size, 0], [0, 0], [size, 0])
 d_line = ([-size, -size], [0, -size], [size, -size])
 centers = (u_line, c_line, d_line)
 
+rezults = [[0,0,0],[0,0,0],[0,0,0]]
+
 window = Screen()
 window.title("Крестики - нолики")
 window.setup(4 * size, 4 * size)
@@ -72,17 +74,20 @@ def what_square(x,y):
         else:
             stolbec = 1
             
-        return centers[stroka][stolbec]
+        return stroka, stolbec
 
 def left_click(x, y):
     global cross_turn
-    
-    coords = what_square(x, y)     
+    stroka, stolbec = what_square(x, y) 
+    coords = centers[stroka][stolbec] 
     if cross_turn:
         cross(coords)
+        rezults[stroka][stolbec] = 1
     else:
         null(coords)
+        rezults[stroka][stolbec] = -1
     cross_turn = not cross_turn
+    print(rezults)
 # -----------------------START----------------
 draw_deck()
 
