@@ -2,14 +2,16 @@ from time import sleep
 from turtle import Turtle, done, Screen, listen, onscreenclick
 
 cross_turn = True
-
+steps = 0
 size = 150
 u_line = ([-size, size], [0, size], [size, size])
 c_line = ([-size, 0], [0, 0], [size, 0])
 d_line = ([-size, -size], [0, -size], [size, -size])
 centers = (u_line, c_line, d_line)
 
-rezults = [[0,0,0],[0,0,0],[0,0,0]]
+rezults = [[0,0,0],
+           [0,0,0],
+           [0,0,0]]
 
 window = Screen()
 window.title("Крестики - нолики")
@@ -77,17 +79,20 @@ def what_square(x,y):
         return stroka, stolbec
 
 def left_click(x, y):
-    global cross_turn
-    stroka, stolbec = what_square(x, y) 
-    coords = centers[stroka][stolbec] 
-    if cross_turn:
-        cross(coords)
-        rezults[stroka][stolbec] = 1
-    else:
-        null(coords)
-        rezults[stroka][stolbec] = -1
-    cross_turn = not cross_turn
-    print(rezults)
+    global cross_turn, steps
+    if steps < 9:       
+        stroka, stolbec = what_square(x, y)
+        if rezults[stroka][stolbec] == 0:
+            steps += 1
+            coords = centers[stroka][stolbec] 
+            if cross_turn:
+                cross(coords)
+                rezults[stroka][stolbec] = 1
+            else:
+                null(coords)
+                rezults[stroka][stolbec] = -1
+            cross_turn = not cross_turn
+            print(rezults)
 # -----------------------START----------------
 draw_deck()
 
