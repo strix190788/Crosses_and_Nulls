@@ -78,6 +78,23 @@ def what_square(x,y):
             
         return stroka, stolbec
 
+
+def check_win():
+    wins = ((rezults[0][0], rezults[0][1], rezults[0][2]),
+            (rezults[1][0], rezults[1][1], rezults[1][2]),
+            (rezults[2][0], rezults[2][1], rezults[2][2]),            
+            (rezults[0][0], rezults[1][0], rezults[2][0]),
+            (rezults[0][1], rezults[1][1], rezults[2][1]),
+            (rezults[0][2], rezults[1][2], rezults[1][2]),           
+            (rezults[0][0], rezults[1][1], rezults[2][2]),
+            (rezults[2][0], rezults[1][1], rezults[0][2]),
+            )
+    for a, b, c in wins:
+        if a == b == c and a != 0:
+            return True
+    return False
+    
+
 def left_click(x, y):
     global cross_turn, steps
     if steps < 9:       
@@ -91,8 +108,15 @@ def left_click(x, y):
             else:
                 null(coords)
                 rezults[stroka][stolbec] = -1
+            
+            if check_win():
+                if cross_turn:
+                    print("Крест победил")
+                else:
+                    print("Нолик уделал крестик")
+            
             cross_turn = not cross_turn
-            print(rezults)
+            
 # -----------------------START----------------
 draw_deck()
 
