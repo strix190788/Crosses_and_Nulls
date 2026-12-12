@@ -1,6 +1,6 @@
 from time import sleep
 from turtle import Turtle, done, Screen, listen, onscreenclick
-
+smb_wins = False
 cross_turn = True
 steps = 0
 size = 150
@@ -96,8 +96,8 @@ def check_win():
     
 
 def left_click(x, y):
-    global cross_turn, steps
-    if steps < 9:       
+    global cross_turn, steps, smb_wins
+    if steps < 9 and smb_wins == False:       
         stroka, stolbec = what_square(x, y)
         if rezults[stroka][stolbec] == 0:
             steps += 1
@@ -110,6 +110,7 @@ def left_click(x, y):
                 rezults[stroka][stolbec] = -1
             
             if check_win():
+                smb_wins = True
                 if cross_turn:
                     print("Крест победил")
                 else:
